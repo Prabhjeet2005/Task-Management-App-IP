@@ -6,7 +6,7 @@ const JWT_SECRET = process.env.JWT_SECRET
 const signToken = (userdata,time="1d")=>{
     const {email} = userdata;
     const token = sign({email},JWT_SECRET,{expiresIn:time})
-    if(!token)errorCreator(404,"Error Creating Token");
+    if(!token)errorCreator("Error Creating Token",404);
     return token;
 }
 

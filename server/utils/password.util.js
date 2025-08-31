@@ -9,7 +9,7 @@ const generatePassword = async(userPassword)=>{
 
 const verifyPassword = async(userPassword,hashedPassword)=>{
   const isPasswordValid = await compare(userPassword,hashedPassword);
-  if(!isPasswordValid)errorCreator(401,"Password Invalid")
+  if(!isPasswordValid)errorCreator("Password Invalid",401)
   return isPasswordValid;
 }
 

@@ -1,4 +1,5 @@
 const UserModel = require("../models/user.model");
+const { signToken } = require("../utils/jwt.util");
 const { generatePassword, verifyPassword } = require("../utils/password.util");
 const {
 	errorCreator,
@@ -26,9 +27,25 @@ const loginController = async (req, res, next) => {
     const {password:hashedPassword} = currentUser;
     const isPasswordValid = await verifyPassword(userPassword,hashedPassword)
     if(!isPasswordValid)errorCreator("Email Or Password Invalid")
+    
+    const token = signToken(currentUser);
+    res.cookie("authToken",token,{
+      maxAge:24*60*60*1000,
+      httpOnly:true,
+      secure:true,
+      sameSite:"none"
+    })
     res.status(200).send(responseCreator("Logged In Successfully",currentUser));
 	} catch (error) {
 		next(error);
 	}
 };
-module.exports = { signupController, loginController };
+const logoutController = async (req, res, next) => {
+	try {
+    res.clearCookie("authToken");
+    res.status(200).send(responseCreator("Logged Out Successfully"));
+	} catch (error) {
+		next(error);
+	}
+};
+module.exports = { signupController, loginController, logoutController };

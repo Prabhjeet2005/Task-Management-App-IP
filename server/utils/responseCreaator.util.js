@@ -2,9 +2,9 @@ const responseCreator = (message,data={})=>{
   return {success:true,message,data};
 }
 
-const errorCreator = (message,status)=>{
+const errorCreator = (message,errorCode=501)=>{
   const err = new Error(message);
-  err.status = status || 501;
+  err.status = errorCode;
   throw err;
 }
 
